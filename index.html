@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gửi Minh Khuê ✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Mali:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="starfield"></canvas>
+
+  <section id="scene-intro" class="scene active">
+    <div class="content">
+      <h1 class="glow-text">Minh Khuê</h1>
+      <p class="subtitle">Có một điều bất ngờ dành cho em nè...</p>
+      <button class="start-btn" onclick="startJourney()">
+        <i class="fas fa-play"></i> Xem ngay
+      </button>
+    </div>
+  </section>
+
+  <section id="scene-gallery" class="scene">
+    <div class="gallery-container">
+      <h2 class="scene-title">Ai đây ta :))</h2>
+
+      <div class="carousel-wrapper">
+        <div class="carousel">
+          <span style="--i:1"><img src="img1.jpg" alt="Memory"></span>
+          <span style="--i:2"><img src="img2.jpg" alt="Memory"></span>
+          <span style="--i:3"><img src="img3.jpg" alt="Memory"></span>
+          <span style="--i:4"><img src="img4.jpg" alt="Memory"></span>
+          <span style="--i:5"><img src="img5.jpg" alt="Memory"></span>
+          <span style="--i:6"><img src="img6.jpg" alt="Memory"></span>
+          <span style="--i:7"><img src="img7.jpg" alt="Memory"></span>
+          <span style="--i:8"><img src="img8.jpg" alt="Memory"></span>
+        </div>
+      </div>
+
+      <div class="running-text-container">
+        <div class="running-text">
+          ㅤㅤㅤㅤHappy Birthday Minh Khuê ✦
+          Tuổi mới an yên, luôn là chính mình,
+          xinh đẹp và hạnh phúc theo cách riêng em nhé!!! ✨
+          ㅤㅤㅤㅤHappy Birthday Minh Khuê ✦
+          Tuổi mới an yên, luôn là chính mình,
+          xinh đẹp và hạnh phúc theo cách riêng em nhé!!! ✨
+        </div>
+      </div>
+
+      <p class="guide-text">"Mỗi khoảnh khắc em đều đẹp ha..."</p>
+      <button class="next-btn" onclick="nextScene('scene-letter')">Đọc thư nè <i
+          class="fas fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <section id="scene-letter" class="scene">
+    <div class="letter-box">
+      <div class="letter-content">
+        <p id="typewriter"></p>
+      </div>
+      <button id="final-btn" class="next-btn hidden-btn" onclick="nextScene('scene-celebration')">Món quà cuối <i
+          class="fas fa-gift"></i></button>
+    </div>
+  </section>
+
+  <section id="scene-celebration" class="scene">
+    <div class="celebration-content">
+      <h1 class="big-wishes">Happy Birthday</h1>
+      <h2 class="name-highlight">Minh Khuê</h2>
+
+      <div class="cake-container" onclick="handleCakeClick()">
+        <div class="plate"></div>
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-middle"></div>
+        <div class="layer layer-top"></div>
+        <div class="icing"></div>
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+      </div>
+
+      <p class="wishes-sub" id="click-hint">(Chạm nhẹ vào bánh kem đi...)</p>
+
+      <div id="final-message" class="final-msg-box">
+        <p>Hết rồi đó!<br>Chúc em sinh nhật vui vẻ!!!! ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

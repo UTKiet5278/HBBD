@@ -1,0 +1,542 @@
+:root {
+  --primary: #a29bfe;
+  --secondary: #74b9ff;
+  --gold: #ffeaa7;
+  --text: #ffffff;
+  --bg-gradient: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text);
+  font-family: 'Mali', cursive;
+  /* Font chính */
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+#starfield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- QUẢN LÝ SCENE (FLEXBOX CENTER) --- */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  /* Hiệu ứng chuyển cảnh */
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.1);
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out, visibility 1s;
+  z-index: 1;
+}
+
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+}
+
+/* --- SCENE 1: INTRO --- */
+.content {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.glow-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  animation: glow 2s ease-in-out infinite alternate;
+  line-height: 1.2;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px var(--primary);
+  }
+
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px var(--secondary);
+  }
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #eee;
+}
+
+.start-btn,
+.next-btn {
+  margin-top: 30px;
+  padding: 12px 35px;
+  background: rgba(255, 234, 167, 0.15);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  border-radius: 50px;
+  font-family: 'Mali', cursive;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.start-btn:active,
+.next-btn:active {
+  transform: scale(0.95);
+  background: var(--gold);
+  color: #000;
+}
+
+/* --- SCENE 2: 3D GALLERY (RỘNG RÃI) --- */
+.gallery-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+}
+
+.scene-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 20px;
+  text-align: center;
+  z-index: 10;
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.carousel {
+  position: relative;
+  width: 200px;
+  /* Ảnh rộng 200px */
+  height: 280px;
+  transform-style: preserve-3d;
+  animation: rotate 25s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.carousel span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  /* Bán kính rộng 400px */
+  transform: rotateY(calc(var(--i) * 45deg)) translateZ(400px);
+  -webkit-box-reflect: below 2px linear-gradient(transparent, transparent, #0004);
+}
+
+.carousel span img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.guide-text {
+  font-style: italic;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 15px;
+  z-index: 10;
+}
+
+/* --- CHỮ CHẠY (MARQUEE) - THƠ MỘNG --- */
+.running-text-container {
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  padding: 10px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.running-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: #ffeaa7;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  animation: scrollText 25s linear infinite;
+  padding-left: 0;
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- SCENE 3: LETTER --- */
+.letter-box {
+  width: 90%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-content {
+  font-family: 'Mali', cursive;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #fff;
+  white-space: pre-wrap;
+  text-align: left;
+  overflow-y: auto;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.hidden-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s;
+  align-self: center;
+}
+
+.hidden-btn.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- SCENE 4: BÁNH KEM 3 TẦNG & LỜI NHẮN CUỐI --- */
+.celebration-content {
+  text-align: center;
+  width: 100%;
+}
+
+.big-wishes {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.name-highlight {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  background: -webkit-linear-gradient(#ffeaa7, #fab1a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(255, 234, 167, 0.4);
+}
+
+/* Cấu trúc bánh kem */
+.cake-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.cake-container:hover {
+  transform: scale(1.05);
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 10px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px 5px 0 0;
+}
+
+.layer-bottom {
+  bottom: 10px;
+  width: 150px;
+  height: 50px;
+  background: #fab1a0;
+  border-bottom: 3px solid #e17055;
+}
+
+.layer-middle {
+  bottom: 60px;
+  width: 110px;
+  height: 45px;
+  background: #fd79a8;
+  border-bottom: 3px solid #e84393;
+}
+
+.layer-top {
+  bottom: 105px;
+  width: 80px;
+  height: 40px;
+  background: #ffeaa7;
+  border-bottom: 3px solid #fdcb6e;
+}
+
+.icing {
+  position: absolute;
+  bottom: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 15px;
+  background: #fff;
+  border-radius: 10px 10px 0 0;
+}
+
+.icing::before,
+.icing::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 0 0 10px 10px;
+}
+
+.icing::before {
+  top: 15px;
+  left: 10px;
+  width: 10px;
+  height: 10px;
+}
+
+.icing::after {
+  top: 15px;
+  right: 15px;
+  width: 12px;
+  height: 15px;
+}
+
+.candle {
+  position: absolute;
+  bottom: 145px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 35px;
+  background: linear-gradient(to bottom, #ff7675, #d63031);
+  z-index: 2;
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: -3px;
+  width: 14px;
+  height: 20px;
+  background: #fdcb6e;
+  border-radius: 50% 50% 20% 20%;
+  animation: flicker 0.5s infinite alternate;
+  box-shadow: 0 0 10px #fdcb6e;
+}
+
+@keyframes flicker {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* Lời nhắn cuối */
+.wishes-sub {
+  font-size: 0.9rem;
+  margin-top: 20px;
+  opacity: 0.8;
+  font-style: italic;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.final-msg-box {
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+  visibility: hidden;
+}
+
+.final-msg-box.show {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.final-msg-box p {
+  font-family: 'Mali', cursive;
+  font-size: 1.5rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+/* =========================================
+   RESPONSIVE (MOBILE FIX)
+   ========================================= */
+@media (max-width: 600px) {
+
+  /* Intro */
+  .glow-text {
+    font-size: 3rem;
+  }
+
+  /* Gallery Fix: Thu nhỏ bán kính để vừa màn hình */
+  .carousel-wrapper {
+    height: 260px;
+  }
+
+  .carousel {
+    width: 120px;
+    height: 170px;
+  }
+
+  /* Ảnh nhỏ lại */
+  .carousel span {
+    /* Mobile: Giảm translateZ xuống 230px để không bị tràn */
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(230px);
+  }
+
+  .scene-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  .guide-text {
+    font-size: 0.8rem;
+  }
+
+  /* Marquee Mobile */
+  .running-text {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    animation: scrollText 20s linear infinite;
+  }
+
+  .running-text-container {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+
+  /* Letter */
+  .letter-box {
+    padding: 15px;
+    max-height: 85vh;
+  }
+
+  .letter-content {
+    font-size: 0.95rem;
+  }
+
+  /* Celebration */
+  .name-highlight {
+    font-size: 3rem;
+  }
+
+  /* Buttons */
+  .start-btn,
+  .next-btn {
+    padding: 10px 30px;
+    font-size: 1rem;
+    margin-top: 20px;
+  }
+}
+
+@media (max-height: 600px) {
+  .carousel-wrapper {
+    height: 200px;
+  }
+
+  .carousel span {
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(180px);
+  }
+
+  .scene-title {
+    font-size: 1.5rem;
+  }
+}
